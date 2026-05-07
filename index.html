@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Ti 🌻</title>
+    <style>
+        :root {
+            --amarillo: #ffde59;
+            --verde: #76ba1b;
+        }
+
+        body {
+            background-color: #fff9e6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            color: #444;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .contenedor {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 600px;
+            width: 90%;
+        }
+
+        .flores {
+            font-size: 50px;
+            margin-bottom: 10px;
+            animation: bounce 2s infinite;
+        }
+
+        h1 { color: #d4a017; margin-bottom: 10px; }
+
+        #contador {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #76ba1b;
+            margin: 20px 0;
+        }
+
+        .mensaje {
+            line-height: 1.6;
+            font-size: 1.1rem;
+            text-align: justify;
+            border-top: 2px dashed var(--amarillo);
+            padding-top: 20px;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor">
+        <div class="flores">🌻🌻🌻</div>
+        <h1>Flores Amarillas para Ti</h1>
+        
+        <div id="contador">Cargando días...</div>
+
+        <div class="mensaje">
+            <p>
+                Quería darte estas flores amarillas, aunque sean digitales, porque representan 
+                la alegría que traes a mi vida. Dicen que se regalan para expresar el deseo 
+                de pasar una vida juntos y para celebrar un amor puro y sincero.
+            </p>
+            <p>
+                Cada día que pasa me doy cuenta de lo afortunado que soy por tenerte. 
+                Espero que este pequeño detalle te saque una sonrisa y te recuerde que, sin importar 
+                cuánto tiempo pase, mi cariño por ti sigue creciendo, brillante como el sol 
+                de mediodía. ¡Gracias por ser parte de mi historia!
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // CONFIGURACIÓN: Cambia la fecha aquí (Año, Mes - 1, Día)
+        // Enero es 0, Febrero es 1, Marzo es 2... Septiembre es 8.
+        const fechaInicio = new Date(2023, 8, 21); // Ejemplo: 21 de Septiembre de 2023
+
+        function actualizarContador() {
+            const hoy = new Date();
+            const diferencia = hoy - fechaInicio;
+            const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+            
+            document.getElementById('contador').innerText = `Llevamos ${dias} días compartiendo momentos ✨`;
+        }
+
+        actualizarContador();
+    </script>
+
+</body>
+</html>
